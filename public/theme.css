@@ -1,5 +1,5 @@
 /* ============================================================
-   alexischao.com — Shared Theme          v2.0.0 (2026-07-07)
+   alexischao.com — Shared Theme          v2.1.0 (2026-12-31)
    CANONICAL SOURCE: this file, served live at
    https://alexischao.com/theme.css
    Every subdomain links this URL directly via <link rel="stylesheet">.
@@ -8,9 +8,10 @@
    ============================================================
 
    SUGGESTED CLAUDE PROMPT:
-   "Link https://alexischao.com/theme.css?v=2.0.0 and build the page
+   "Link https://alexischao.com/theme.css?v=2.1.0 and build the page
    out of the .ax-* classes (ax-header/ax-title/ax-subtitle/ax-tabs/
-   ax-card/ax-stat/ax-section-bar/ax-btn/ax-badge/ax-input). Do not
+   ax-card/ax-stat/ax-section-bar/ax-btn/ax-badge/ax-input/ax-table/
+   ax-tag/ax-progress/ax-amount/ax-range/ax-pager/ax-status/ax-notice). Do not
    write your own header, card, button, or tab styles. Poppins, 14px
    body, no hardcoded hex. Favicon: curl https://alexischao.com/favicon.ico
    and apple-touch-icon.png into public/."
@@ -61,8 +62,12 @@
   /* ── Semantic (from cysa quiz states) ─────────────── */
   --success: #3F8F5F;
   --success-bg: rgba(63, 143, 95, 0.07);
+  --success-text: #2f7249; /* use for small text; --success is too pale on white */
+  --success-soft: #eef6f1;
   --error: #C24444;
   --error-bg: rgba(194, 68, 68, 0.07);
+  --error-text: #a83232;
+  --error-soft: #fbeeee;
 }
 
 body {
@@ -531,3 +536,83 @@ tbody tr:hover td { background: var(--bg-hover); }
     flex-wrap: wrap;
   }
 }
+
+/* ============================================================
+   v2.1.0 ADDITIONS
+   Everything below is new. Nothing above changed its look.
+   ============================================================ */
+
+/* The segmented toggle should be real buttons so the keyboard reaches it. */
+button.ax-section-bar { border: 0; font-family: 'Poppins', sans-serif; cursor: pointer; }
+
+/* ── Data table: put it inside <div class="ax-card ax-table-wrap"> ── */
+.ax-table-wrap { padding: 0; overflow-x: auto; }
+.ax-table { min-width: 520px; font-variant-numeric: tabular-nums; }
+.ax-table th, .ax-table td { padding: 9px 16px; font-size: 0.85rem; text-align: right; }
+.ax-table th:first-child { text-align: left; }
+.ax-table thead th { font-size: 0.7rem; }
+.ax-table tbody th, .ax-table tfoot th { background: none; color: var(--c9); font-weight: 500; text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--c1); }
+.ax-table tbody tr:hover th { background: var(--bg-hover); }
+.ax-table tfoot th, .ax-table tfoot td { border-bottom: 0; font-weight: 600; color: var(--c8); }
+
+/* ── Category tag: works on a <span> or a <select> ── */
+.ax-tag { display: inline-block; font: 600 0.75rem 'Poppins', sans-serif; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid var(--c1); background: var(--c1); color: var(--c7); white-space: nowrap; }
+.ax-tag--in { background: var(--success-soft); border-color: var(--success-soft); color: var(--success-text); }
+.ax-tag--move { background: var(--bg-surface); border: 1px dashed var(--c5); }
+select.ax-tag { cursor: pointer; }
+
+/* ── Progress bar: set the width on the inner <i> ── */
+.ax-progress { height: 6px; border-radius: var(--radius-pill); background: var(--c1); overflow: hidden; }
+.ax-progress > i { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--c5); }
+.ax-progress--over > i { background: var(--error); }
+
+/* ── Money amounts ── */
+.ax-amount { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--c9); }
+.ax-amount--in { color: var(--success-text); }
+.ax-amount--moved { color: var(--c7); }
+.ax-amount--over { color: var(--error); }
+
+/* ── Status tag and notice ── */
+.ax-status { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--c1); color: var(--c7); }
+.ax-status--ok { background: var(--success-soft); color: var(--success-text); }
+.ax-status--error { background: var(--error-soft); color: var(--error-text); }
+.ax-notice { background: var(--bg-surface); border: 1px solid var(--error); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; }
+
+/* ── Pager ── */
+.ax-pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: var(--fs-meta); font-weight: 600; }
+.ax-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* ── File upload ── */
+.ax-drop { border: 1px dashed var(--c5); border-radius: var(--radius-md); background: var(--bg-hover); padding: 20px 16px; display: flex; flex-direction: column; gap: 10px; }
+.ax-drop label { font-size: 0.85rem; font-weight: 500; }
+.ax-drop input[type="file"] { border: 0; background: none; padding: 0; max-width: 100%; }
+.ax-drop input[type="file"]::file-selector-button { font: 600 0.7rem 'Poppins', sans-serif; color: var(--c6); background: var(--bg-surface); border: 1px solid var(--c2); border-radius: var(--radius-pill); padding: 7px 14px; margin-right: 10px; cursor: pointer; }
+
+/* ── Text styles: type normal lowercase text, the class does the look ── */
+.ax-account { font-variant-caps: all-small-caps; font-size: 1.12rem; font-weight: 500; letter-spacing: 0.05em; line-height: 1.2; }
+.ax-group { font-size: 0.85rem; font-weight: 700; color: var(--c8); letter-spacing: 0.3em; }
+
+/* ── Date range: a button that opens quick picks and a calendar ── */
+.ax-range { position: relative; display: inline-block; max-width: 100%; }
+.ax-range-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-surface); color: var(--c9); border: 1px solid var(--c2); border-radius: var(--radius-pill); font: 600 0.8rem 'Poppins', sans-serif; padding: 9px 16px; cursor: pointer; }
+.ax-range-btn:hover { border-color: var(--c6); }
+.ax-range-btn::after { content: ''; width: 6px; height: 6px; border: solid var(--c6); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.ax-range-panel { position: absolute; z-index: 50; top: calc(100% + 6px); left: 0; width: min(560px, calc(100vw - 56px)); background: var(--bg-surface); border: 1px solid var(--c2); border-radius: var(--radius); box-shadow: var(--shadow-popover); display: flex; flex-wrap: wrap; }
+.ax-range-panel[hidden] { display: none; }
+.ax-range-quick { flex: 1 1 160px; padding: 12px; display: flex; flex-direction: column; gap: 2px; background: var(--bg-hover); border-radius: var(--radius); }
+.ax-range-quick button { border: 0; border-radius: var(--radius-sm); padding: 9px 12px; text-align: left; font: 500 0.85rem 'Poppins', sans-serif; background: none; color: var(--c8); cursor: pointer; }
+.ax-range-quick button:hover { background: var(--c1); }
+.ax-range-quick button[aria-pressed="true"] { background: var(--c6); color: #fff; }
+.ax-range-cal { flex: 999 1 280px; min-width: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ax-range-head, .ax-range-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.85rem; font-weight: 600; }
+.ax-range-head button { border: 0; background: none; color: var(--c6); font: 600 1rem 'Poppins', sans-serif; padding: 5px 14px; cursor: pointer; }
+.ax-range-head button:disabled { opacity: 0.35; cursor: default; }
+.ax-range-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; text-align: center; }
+.ax-range-days span { font-size: 0.7rem; font-weight: 600; color: var(--c7); padding: 4px 0; }
+.ax-range-days button { border: 0; height: 34px; border-radius: var(--radius-md); background: none; color: var(--c9); font: 500 0.8rem 'Poppins', sans-serif; cursor: pointer; }
+.ax-range-days button:hover { background: var(--bg-hover); }
+.ax-range-days button:disabled { opacity: 0.45; cursor: default; }
+.ax-range-days button.is-between { background: var(--c1); border-radius: 0; }
+.ax-range-days button.is-end { background: var(--c6); color: #fff; }
+
+:is(.ax-btn, .ax-section-bar, .ax-range button, .ax-tag, .ax-tab):focus-visible { outline: 2px solid var(--c6); outline-offset: 2px; }

@@ -26,12 +26,12 @@ Edit `theme.css` at `public/theme.css`. When you change it:
 
 The query string is a cache-buster — skipping it means browsers may keep serving the stale version.
 
-### theme.css v2.0.0
+### theme.css v2.1.0
 
-The theme is now v2.0.0 and ships a full `.ax-*` component layer (header, tabs, buttons, cards, stat cards, section bars, badges, chips, inputs) — not just color tokens. Every subdomain should link `?v=2.0.0` and build pages out of `.ax-*` classes rather than writing custom header/card/button/tab CSS. See `public/kitchen-sink.html` for the reference implementation of every class.
+The theme is now v2.1.0 and ships a full `.ax-*` component layer (header, tabs, buttons, cards, stat cards, section bars, badges, chips, inputs, plus tables, tags, progress bars, amounts, date range, pager, status, notice and file upload in v2.1.0) — not just color tokens. Every subdomain should link `?v=2.1.0` and build pages out of `.ax-*` classes rather than writing custom header/card/button/tab CSS. See `public/kitchen-sink.html` for the reference implementation of every class. Titles use Title Case.
 
 **New-site checklist:**
-1. `<link rel="stylesheet" href="https://alexischao.com/theme.css?v=2.0.0" />`
+1. `<link rel="stylesheet" href="https://alexischao.com/theme.css?v=2.1.0" />`
 2. Build markup from `.ax-*` classes only (`ax-header`, `ax-title`, `ax-subtitle`, `ax-tabs`/`ax-tab`, `ax-btn`, `ax-card`, `ax-stat`, `ax-section-bar`, `ax-badge`, `ax-chip`, `ax-input`) — no local header/card/button/tab styles.
 3. `curl -o public/favicon.ico https://alexischao.com/favicon.ico` and `curl -o public/apple-touch-icon.png https://alexischao.com/apple-touch-icon.png`.
 

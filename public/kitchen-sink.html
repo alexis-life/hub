@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/theme.css?v=2.0.0">
+<link rel="stylesheet" href="/theme.css?v=2.1.0">
 <style>
   .ks-section { max-width: 1200px; margin: 0 auto; padding: 28px var(--content-pad); }
   .ks-section h2 { margin-bottom: 14px; }
@@ -34,7 +34,7 @@
   <header class="ax-header">
     <div class="ax-header-titles">
       <h1 class="ax-title">Kitchen Sink</h1>
-      <p class="ax-subtitle">theme.css v2.0.0 — visual reference, styled after anime.alexischao.com</p>
+      <p class="ax-subtitle">theme.css v2.1.0 — visual reference, styled after anime.alexischao.com</p>
     </div>
     <div class="ax-header-actions">
       <a class="ax-btn" href="#tabs">Outline button</a>
@@ -54,7 +54,7 @@
   </header>
 
   <section class="ks-section">
-    <h2>Profile card with stat pills</h2>
+    <h2>Profile Card with Stat Pills</h2>
     <div class="ax-card" style="padding: 0;">
       <div class="ks-profile-top">
         <div class="ks-avatar"></div>
@@ -90,7 +90,7 @@
   </section>
 
   <section class="ks-section">
-    <h2>Stat cards — bordered variant</h2>
+    <h2>Stat Cards, Bordered Variant</h2>
     <p class="ax-meta" style="margin-bottom: 12px;">Standalone white cards with a colored left border (cysa pattern) — use when stats aren't grouped inside a card.</p>
     <div class="ks-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;">
       <div class="ax-stat ax-stat--bordered">
@@ -111,38 +111,38 @@
   <section class="ks-section">
     <h2>Continue Watching</h2>
     <div class="ks-poster-grid">
-      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title one</div></div>
-      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title two</div></div>
-      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title three</div></div>
-      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title four</div></div>
+      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title One</div></div>
+      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title Two</div></div>
+      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title Three</div></div>
+      <div class="ks-poster"><div class="ks-poster-art"></div><div class="ks-poster-title">Title Four</div></div>
     </div>
   </section>
 
   <section class="ks-section">
-    <h2>Segmented toggle</h2>
+    <h2>Segmented Toggle</h2>
     <p class="ax-meta" style="margin-bottom: 12px;">The "by domain / by objective" pattern — a filled active segment next to a light inactive one, not a page section header.</p>
     <div class="ks-row" style="gap: 6px;">
-      <div class="ax-section-bar" style="flex:1;">By domain</div>
-      <div class="ax-section-bar ax-section-bar--light" style="flex:1;">By objective</div>
+      <button class="ax-section-bar" aria-pressed="true" style="flex:1;">By domain</button>
+      <button class="ax-section-bar ax-section-bar--light" aria-pressed="false" style="flex:1;">By objective</button>
     </div>
   </section>
 
   <section class="ks-section">
     <h2>Cards</h2>
-    <div class="ks-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+    <div class="ks-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: stretch;">
       <div class="ax-card">
-        <h3>Card title</h3>
+        <h3>Card Title</h3>
         <p class="ax-meta">Supporting meta text sits below the heading, ~13px, muted rose.</p>
       </div>
       <div class="ax-card">
-        <h3>Another card</h3>
+        <h3>Another Card</h3>
         <p>Body copy at 14px, warm brown-rose, never pure black. Poppins throughout.</p>
       </div>
     </div>
   </section>
 
   <section class="ks-section">
-    <h2>Badges &amp; chips</h2>
+    <h2>Badges &amp; Chips</h2>
     <div class="ks-row">
       <span class="ax-badge">live</span>
       <span class="ax-badge">planned</span>
@@ -160,11 +160,165 @@
   </section>
 
   <section class="ks-section">
-    <h2>Empty state</h2>
+    <h2>Empty State</h2>
     <div class="ax-card">
       <div class="ax-empty">No results match your filters.</div>
     </div>
   </section>
+
+  <section class="ks-section">
+    <h2>Date Range</h2>
+    <p class="ax-meta" style="margin-bottom: 12px;">Quick picks apply right away. For anything else, click a first day, then a last day.</p>
+    <div class="ax-range" id="range">
+      <button class="ax-range-btn" aria-haspopup="dialog" aria-expanded="false"></button>
+      <div class="ax-range-panel" role="dialog" aria-label="Choose dates" hidden>
+        <div class="ax-range-quick"></div>
+        <div class="ax-range-cal">
+          <div class="ax-range-head"><button aria-label="Previous month">‹</button><span aria-live="polite"></span><button aria-label="Next month">›</button></div>
+          <div class="ax-range-days"></div>
+          <div class="ax-range-foot"><button class="ax-btn">Cancel</button><button class="ax-btn ax-btn--solid">Apply</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Data Table</h2>
+    <p class="ax-meta" style="margin-bottom: 12px;">Numbers line up on the right, with a total row at the bottom.</p>
+    <div class="ax-card ax-table-wrap">
+      <table class="ax-table">
+        <thead><tr><th scope="col">Group</th><th scope="col">Budgeted</th><th scope="col">Spent</th><th scope="col">Left</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Row one</th><td>120.00</td><td>88.20</td><td>31.80</td></tr>
+          <tr><th scope="row">Row two</th><td>80.00</td><td>52.30</td><td>27.70</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td>200.00</td><td>140.50</td><td>59.50</td></tr></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Category Tags</h2>
+    <p class="ax-meta" style="margin-bottom: 12px;">The fill says what kind it is. Works as a label or as a dropdown.</p>
+    <div class="ks-row">
+      <span class="ax-tag">Spending</span>
+      <span class="ax-tag ax-tag--in">Money in</span>
+      <span class="ax-tag ax-tag--move">Transfer</span>
+      <select class="ax-tag" aria-label="Example category"><option>Groceries</option><option>Dining out</option></select>
+    </div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Progress Bar</h2>
+    <p class="ax-meta" style="margin-bottom: 12px;">Partway, full, and over.</p>
+    <div style="display: grid; gap: 14px; max-width: 420px;">
+      <div class="ax-progress"><i style="width: 62%;"></i></div>
+      <div class="ax-progress"><i style="width: 100%;"></i></div>
+      <div class="ax-progress ax-progress--over"><i style="width: 100%;"></i></div>
+    </div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Amounts</h2>
+    <p class="ax-meta" style="margin-bottom: 12px;">Out, in, transferred, and over.</p>
+    <div class="ks-row" style="gap: 24px;">
+      <span class="ax-amount">-64.22</span>
+      <span class="ax-amount ax-amount--in">+139.80</span>
+      <span class="ax-amount ax-amount--moved">400.00</span>
+      <span class="ax-amount ax-amount--over">-21.15</span>
+    </div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Status &amp; Notice</h2>
+    <div class="ks-row">
+      <span class="ax-status ax-status--ok">Up to date</span>
+      <span class="ax-status ax-status--error">Error</span>
+      <span class="ax-status">Manual</span>
+    </div>
+    <div class="ax-notice">
+      <div><h3>Something Stopped Updating</h3><p class="ax-meta">Say what broke and what to do next.</p></div>
+      <button class="ax-btn ax-btn--solid">Fix it</button>
+    </div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Pager</h2>
+    <div class="ax-pager"><button class="ax-btn" disabled>Previous</button><span>Page 1 of 8</span><button class="ax-btn">Next</button></div>
+  </section>
+
+  <section class="ks-section">
+    <h2>File Upload</h2>
+    <div class="ax-drop" style="max-width: 420px;"><label for="ks-file">Choose a CSV file</label><input id="ks-file" type="file" accept=".csv"></div>
+  </section>
+
+  <section class="ks-section">
+    <h2>Text Styles</h2>
+    <p class="ax-meta" style="margin-bottom: 12px;">Small caps and spaced labels. Type normal lowercase text so search and copy still work.</p>
+    <div class="ks-row" style="gap: 32px;"><span class="ax-account">everyday checking</span><span class="ax-group">needs (fixed)</span></div>
+  </section>
+
+<script>
+{
+  const el = document.getElementById('range'), $ = (q) => el.querySelector(q);
+  const btn = $('.ax-range-btn'), panel = $('.ax-range-panel'), quick = $('.ax-range-quick'), days = $('.ax-range-days');
+  const [prev, next] = $('.ax-range-head').querySelectorAll('button'), title = $('.ax-range-head span'), [cancel, apply] = $('.ax-range-foot').querySelectorAll('button');
+  const now = new Date(), Y = now.getFullYear(), M = now.getMonth(), today = new Date(Y, M, now.getDate());
+  const picks = [
+    ['Current Week', new Date(Y, M, today.getDate() - today.getDay()), today],
+    ['Current Month', new Date(Y, M, 1), today],
+    ['Last Month', new Date(Y, M - 1, 1), new Date(Y, M, 0)],
+    ['Last 3 Months', new Date(Y, M - 2, 1), today],
+    ['Last 6 Months', new Date(Y, M - 5, 1), today],
+    ['Current Year', new Date(Y, 0, 1), today]
+  ];
+  const same = (a, b) => a && b && +a === +b;
+  const short = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(d.getFullYear() === Y ? {} : { year: 'numeric' }) });
+  const find = (a, b) => picks.find((p) => same(p[1], a) && same(p[2], b));
+  let range = [picks[1][1], picks[1][2]], draft = [...range], view = new Date(Y, M, 1);
+
+  const label = () => {
+    const p = find(...range), dates = same(...range) ? short(range[0]) : short(range[0]) + ' to ' + short(range[1]);
+    btn.textContent = p ? p[0] + ', ' + dates : dates;
+  };
+  const draw = () => {
+    quick.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', same(picks[i][1], draft[0]) && same(picks[i][2], draft[1])));
+    title.textContent = view.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    next.disabled = view >= new Date(Y, M, 1);
+    apply.disabled = !draft[1];
+    days.replaceChildren(...['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((t) => Object.assign(document.createElement('span'), { textContent: t })));
+    const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let n = 1; n <= count; n++) {
+      const d = new Date(view.getFullYear(), view.getMonth(), n), b = document.createElement('button');
+      const end = same(d, draft[0]) || same(d, draft[1]), between = draft[1] && d > draft[0] && d < draft[1];
+      b.textContent = n;
+      b.disabled = d > today;
+      b.className = end ? 'is-end' : between ? 'is-between' : '';
+      b.setAttribute('aria-label', d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }));
+      b.setAttribute('aria-pressed', !!(end || between));
+      if (n === 1) b.style.gridColumnStart = d.getDay() + 1;
+      b.onclick = () => { draft = !draft[1] && d >= draft[0] ? [draft[0], d] : [d, null]; draw(); days.querySelectorAll('button')[n - 1].focus(); };
+      days.append(b);
+    }
+  };
+  const open = (on) => {
+    panel.hidden = !on;
+    btn.setAttribute('aria-expanded', on);
+    if (on) { draft = [...range]; view = new Date(range[1].getFullYear(), range[1].getMonth(), 1); draw(); }
+  };
+  const use = (a, b) => { range = [a, b]; label(); open(false); btn.focus(); };
+
+  picks.forEach((p) => { const b = document.createElement('button'); b.textContent = p[0]; b.onclick = () => use(p[1], p[2]); quick.append(b); });
+  btn.onclick = () => open(panel.hidden);
+  prev.onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); draw(); };
+  next.onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); draw(); };
+  cancel.onclick = () => { open(false); btn.focus(); };
+  apply.onclick = () => use(...draft);
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); btn.focus(); } });
+  document.addEventListener('pointerdown', (e) => { if (!el.contains(e.target)) open(false); });
+  label();
+}
+</script>
 
 </body>
 </html>
